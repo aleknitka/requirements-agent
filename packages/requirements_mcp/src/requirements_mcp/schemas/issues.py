@@ -247,6 +247,7 @@ class IssueOut(BaseModel):
     date_created: datetime
     date_updated: datetime
     date_closed: datetime | None
+    updates: list[IssueUpdateOut] | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
