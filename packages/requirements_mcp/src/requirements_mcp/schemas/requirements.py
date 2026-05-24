@@ -165,6 +165,7 @@ class RequirementOut(BaseModel):
     business_logic: list[str]
     exception_handling: list[str]
     acceptance_criteria: list[str]
+    changes: list[RequirementChangeOut] | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
