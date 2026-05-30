@@ -219,6 +219,11 @@ def build_requirements_tab(session_factory: sessionmaker[Session]) -> None:
         inputs=[search_query, status_filter, type_filter],
         outputs=results,
     )
+    search_query.submit(
+        _do_search,
+        inputs=[search_query, status_filter, type_filter],
+        outputs=results,
+    )
 
     def _empty_detail(message: str = "_No requirement selected._") -> tuple:
         return ("", message, [])
@@ -253,6 +258,7 @@ def build_requirements_tab(session_factory: sessionmaker[Session]) -> None:
     results.select(_on_select, inputs=results, outputs=detail_outputs)
     view_refresh.click(_load_detail, inputs=view_id, outputs=detail_outputs)
     lookup_button.click(_load_detail, inputs=lookup_id, outputs=detail_outputs)
+    lookup_id.submit(_load_detail, inputs=lookup_id, outputs=detail_outputs)
 
     # ---- Create handler ------------------------------------------------------
 
@@ -425,6 +431,11 @@ def build_requirements_tab(session_factory: sessionmaker[Session]) -> None:
         e_acc,
     ]
     u_load.click(
+        _load_for_update,
+        inputs=u_id,
+        outputs=[*update_form_outputs, u_load_status],
+    )
+    u_id.submit(
         _load_for_update,
         inputs=u_id,
         outputs=[*update_form_outputs, u_load_status],
