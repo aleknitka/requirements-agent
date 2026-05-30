@@ -296,6 +296,11 @@ def build_issues_tab(session_factory: sessionmaker[Session]) -> None:
         inputs=[query, status_filter, type_filter, priority_filter, owner_filter],
         outputs=results,
     )
+    query.submit(
+        _do_search,
+        inputs=[query, status_filter, type_filter, priority_filter, owner_filter],
+        outputs=results,
+    )
 
     def _show_open() -> list[list[Any]]:
         rows = tools.list_open_issues(session_factory)
@@ -342,6 +347,7 @@ def build_issues_tab(session_factory: sessionmaker[Session]) -> None:
     results.select(_on_select, inputs=results, outputs=detail_outputs)
     view_refresh.click(_load_detail, inputs=view_id, outputs=detail_outputs)
     lookup_button.click(_load_detail, inputs=lookup_id, outputs=detail_outputs)
+    lookup_id.submit(_load_detail, inputs=lookup_id, outputs=detail_outputs)
 
     # ---- Create handler ------------------------------------------------------
 
@@ -468,6 +474,11 @@ def build_issues_tab(session_factory: sessionmaker[Session]) -> None:
         e_resolution,
     ]
     e_load.click(
+        _load_for_update,
+        inputs=e_id,
+        outputs=[*update_form_outputs, e_load_status],
+    )
+    e_id.submit(
         _load_for_update,
         inputs=e_id,
         outputs=[*update_form_outputs, e_load_status],
